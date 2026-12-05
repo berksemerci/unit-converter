@@ -3,125 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern İndirme Süresi Hesaplayıcı</title>
+    <title>Birim Çevirici ve Hesaplama Araçları</title>
+
+    <link rel="icon" type="image/svg+xml" sizes="any" href="logo.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+        <symbol id="icon-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 3Z"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="icon-ruler" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2" transform="rotate(-35 12 12)"/><path d="m8 10 1 1.5m3-4 1 1.5m3-4 1 1.5"/></symbol>
+        <symbol id="icon-data" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01m4-10h4m-4 10h4"/></symbol>
+        <symbol id="icon-coins" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M10 7v6m-1.5-1.5h3m-3-3h3m.5 9a5 5 0 0 0 5.5-5.5"/></symbol>
+        <symbol id="icon-technical" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 14h8"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></symbol>
+        <symbol id="icon-car" viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5M5 18v2m14-2v2"/><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M7 14h1m8 0h1"/></symbol>
+        <symbol id="icon-kitchen" viewBox="0 0 24 24"><path d="M6 3v7m3-7v7m3-7v7a3 3 0 0 1-3 3v8m0-8a3 3 0 0 1-3-3m12-7c-2 2-3 5-3 9h3m0-9v18"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5h2m3 0h2"/></symbol>
+        <symbol id="icon-percent" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M5 19 19 5"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+        <symbol id="icon-batch" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 14h16m-10-5v11"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+        <symbol id="icon-result" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/></symbol>
+    </svg>
 
-    <div class="container">
-        <div class="settings-bar" aria-label="Uygulama ayarları">
-            <div class="language-flags" aria-label="Dil seçimi">
-                <button class="flag-button active" type="button" data-language="tr" aria-label="Türkçe" aria-pressed="true">
-                    <img class="flag-icon" src="https://cdn-icons-png.flaticon.com/512/5111/5111548.png" alt="">
-                </button>
-                <button class="flag-button" type="button" data-language="en" aria-label="English" aria-pressed="false">
-                    <img class="flag-icon" src="https://cdn-icons-png.flaticon.com/512/197/197374.png" alt="">
-                </button>
-            </div>
-
-            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Karanlık modu aç">
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2"/>
-                    <path d="M12 20v2"/>
-                    <path d="m4.93 4.93 1.41 1.41"/>
-                    <path d="m17.66 17.66 1.41 1.41"/>
-                    <path d="M2 12h2"/>
-                    <path d="M20 12h2"/>
-                    <path d="m6.34 17.66-1.41 1.41"/>
-                    <path d="m19.07 4.93-1.41 1.41"/>
-                </svg>
-                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                </svg>
-            </button>
-        </div>
-
-        <h1>
-            <svg class="title-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span data-i18n="title">İndirme Süresi Hesaplayıcı</span>
-        </h1>
-
-        <div class="input-group">
-            <label data-i18n="fileSizeLabel">Dosya Boyutu</label>
-            <div class="row-wrapper">
-                <input type="number" id="fileSize" placeholder="50,85" min="0" step="0.01">
-
-                <div class="custom-select" id="unitSelect" style="width: 100px;">
-                    <button class="select-trigger" type="button">
-                        <span>GB</span>
-                        <svg class="arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+    <a class="skip-link" href="#workspace" data-i18n="skipToWorkspace">Çalışma alanına geç</a>
+    <div class="app-shell">
+        <header class="app-header">
+            <h1 class="app-brand">
+                <img class="title-logo" src="logo.svg" width="42" height="42" alt="">
+                <span data-i18n="title">Birim Çevirici</span>
+            </h1>
+            <div class="settings-bar" role="group" aria-label="Uygulama ayarları">
+                <div class="language-switch" role="group" aria-label="Dil seçimi" data-active-language="tr">
+                    <button class="language-button" type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">
+                        TR
                     </button>
-                    <div class="options-list">
-                        <div class="option" data-value="TB">TB</div>
-                        <div class="option selected" data-value="GB">GB</div>
-                        <div class="option" data-value="MB">MB</div>
-                        <div class="option" data-value="KB">KB</div>
-                    </div>
+                    <button class="language-button" type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">
+                        EN
+                    </button>
                 </div>
-            </div>
-        </div>
 
-        <div class="input-group">
-            <label data-i18n="speedLabel">İnternet Hızı</label>
-
-            <div class="custom-select" id="speedSelect">
-                <button class="select-trigger" type="button">
-                    <span class="placeholder" data-i18n="speedPlaceholder">Hızınızı seçin...</span>
-                    <svg class="arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Koyu temaya geç">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
                 </button>
-
-                <div class="options-list">
-                    <div class="option" data-value="4" data-speed-label-tr="4 Mbps (3G / Yavaş)" data-speed-label-en="4 Mbps (3G / Slow)">4 Mbps (3G / Yavaş)</div>
-                    <div class="option" data-value="8" data-speed-label-tr="8 Mbps (ADSL)" data-speed-label-en="8 Mbps (ADSL)">8 Mbps (ADSL)</div>
-                    <div class="option" data-value="16" data-speed-label-tr="16 Mbps (ADSL 2+)" data-speed-label-en="16 Mbps (ADSL 2+)">16 Mbps (ADSL 2+)</div>
-                    <div class="option" data-value="24" data-speed-label-tr="24 Mbps (VDSL)" data-speed-label-en="24 Mbps (VDSL)">24 Mbps (VDSL)</div>
-                    <div class="option" data-value="35" data-speed-label-tr="35 Mbps (VDSL Standart)" data-speed-label-en="35 Mbps (Standard VDSL)">35 Mbps (VDSL Standart)</div>
-                    <div class="option" data-value="50" data-speed-label-tr="50 Mbps (VDSL/Fiber)" data-speed-label-en="50 Mbps (VDSL/Fiber)">50 Mbps (VDSL/Fiber)</div>
-                    <div class="option" data-value="75" data-speed-label-tr="75 Mbps (Fiber)" data-speed-label-en="75 Mbps (Fiber)">75 Mbps (Fiber)</div>
-                    <div class="option" data-value="100" data-speed-label-tr="100 Mbps (Fiber Standart)" data-speed-label-en="100 Mbps (Standard Fiber)">100 Mbps (Fiber Standart)</div>
-                    <div class="option" data-value="200" data-speed-label-tr="200 Mbps (Yüksek Hız)" data-speed-label-en="200 Mbps (High Speed)">200 Mbps (Yüksek Hız)</div>
-                    <div class="option" data-value="500" data-speed-label-tr="500 Mbps (Yüksek Hız)" data-speed-label-en="500 Mbps (High Speed)">500 Mbps (Yüksek Hız)</div>
-                    <div class="option" data-value="1000" data-speed-label-tr="1000 Mbps (1 Gbps)" data-speed-label-en="1000 Mbps (1 Gbps)">1000 Mbps (1 Gbps)</div>
-                </div>
             </div>
-            <input type="hidden" id="selectedSpeedValue">
-            <input type="hidden" id="selectedUnitValue" value="GB">
+        </header>
+
+        <div class="app-layout">
+            <aside class="tool-sidebar" aria-labelledby="directoryHeading">
+                <nav class="tool-nav" data-i18n-aria="navigation">
+                    <button type="button" data-view="convert" aria-controls="converterPanel" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg><span data-i18n="convertTab">Dönüştür</span></button>
+                    <button type="button" data-view="calculate" aria-controls="calculatorPanel" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-calc"/></svg><span data-i18n="calculateTab">Hesapla</span></button>
+                </nav>
+                <button class="mobile-directory-toggle tool-action" id="directoryToggle" type="button" aria-expanded="false" aria-controls="toolDirectory">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg><span data-i18n="browseTools">Araç rehberi</span><svg class="icon disclosure-icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+                </button>
+                <div class="tool-directory" id="toolDirectory">
+                    <h2 id="directoryHeading" class="visually-hidden" data-i18n="browseTools">Araç rehberi</h2>
+                    <div class="directory-search">
+                        <label class="visually-hidden" for="toolSearch" data-i18n="toolSearch">Araçlarda ara</label>
+                        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                        <input id="toolSearch" class="tool-control" type="search" autocomplete="off" aria-controls="toolMatches toolGroups" placeholder="Araçlarda ara">
+                    </div>
+                    <button id="showFavorites" class="favorites-toggle" type="button" aria-pressed="false" aria-controls="toolMatches toolGroups">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg><span data-i18n="favorites">Favoriler</span>
+                    </button>
+                    <div id="toolMatches" class="tool-matches" hidden>
+                        <p id="toolMatchStatus" class="tool-help" role="status"></p>
+                        <ul id="toolMatchList" class="tool-link-list"></ul>
+                    </div>
+                    <div id="toolGroups" class="tool-groups"></div>
+                </div>
+            </aside>
+
+            <main id="workspace" class="workspace" tabindex="-1">
+                <section id="converterPanel" class="workspace-panel" aria-labelledby="convertHeading">
+                    <div class="workspace-heading">
+                        <div class="workspace-heading-copy">
+                            <div class="workspace-category" data-group-label="convert"><svg class="icon" aria-hidden="true"><use href="#icon-ruler"/></svg><span></span></div>
+                            <h2 id="convertHeading" tabindex="-1">Uzunluk</h2>
+                        </div>
+                        <button class="tool-icon-button favorite-button" type="button" data-favorite="convert" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button>
+                    </div>
+                    <div class="tool-layout">
+                        <div class="tool-fields input-card">
+                            <div class="tool-field">
+                                <label for="convertAmount" data-i18n="amountLabel">Değer</label>
+                                <input id="convertAmount" class="tool-control" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="unit-picker">
+                                <div class="tool-field">
+                                    <label for="convertFrom" data-i18n="fromLabel">Başlangıç birimi</label>
+                                    <select id="convertFrom" class="tool-control"></select>
+                                </div>
+                                <button type="button" id="swapUnits" class="tool-icon-button" data-i18n-aria="swapLabel">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-swap"/></svg>
+                                </button>
+                                <div class="tool-field">
+                                    <label for="convertTo" data-i18n="toLabel">Hedef birim</label>
+                                    <select id="convertTo" class="tool-control"></select>
+                                </div>
+                            </div>
+                            <div id="rateDateField" class="tool-field" hidden>
+                                <label for="rateDate" data-i18n="rateDateLabel">Kur tarihi (isteğe bağlı)</label>
+                                <input id="rateDate" class="tool-control" type="date">
+                            </div>
+                        </div>
+                        <div class="tool-output">
+                            <p class="tool-output-label"><svg class="icon" aria-hidden="true"><use href="#icon-result"/></svg><span data-i18n="resultLabel">Sonuç</span></p>
+                            <div class="tool-live" aria-live="polite" aria-atomic="true">
+                                <p class="tool-value" id="convertResult">—</p>
+                                <p class="tool-detail" id="convertDetail" hidden></p>
+                            </div>
+                            <a id="rateSource" class="tool-source" href="https://frankfurter.dev/" data-i18n="rateSource" hidden>Kur kaynağı · Frankfurter</a>
+                            <div class="output-actions">
+                                <button class="tool-action" type="button" data-copy="convertResult" disabled><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span data-i18n="copyResult">Sonucu kopyala</span></button>
+                                <button class="tool-action" type="button" id="retryRate" data-i18n="retryRate" hidden>Yeniden dene</button>
+                                <span class="tool-copy-status" data-copy-status="convertResult" role="status"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="tool-batch" id="batchPanel">
+                        <summary><svg class="icon" aria-hidden="true"><use href="#icon-batch"/></svg><span data-i18n="batchTitle">Toplu dönüşüm</span><svg class="icon disclosure-icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                        <div class="tool-batch-body">
+                            <label for="batchValues" data-i18n="batchValues">Değer listesi</label>
+                            <textarea id="batchValues" class="tool-control" rows="4" aria-describedby="batchHelp" spellcheck="false"></textarea>
+                            <p id="batchHelp" class="tool-help" data-i18n="batchHelp">Değerleri ayrı satırlara yazın veya noktalı virgülle ayırın.</p>
+                            <div class="tool-inline-actions">
+                                <button id="runBatch" type="button" class="tool-action primary-action" data-i18n="batchRun">Listeyi dönüştür</button>
+                                <button id="exportBatch" type="button" class="tool-action" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="exportCsv">CSV’yi indir</span></button>
+                            </div>
+                            <p id="batchStatus" class="tool-help" role="status"></p>
+                            <div id="batchResults" class="tool-table-wrap" role="region" tabindex="0" data-i18n-aria="batchTitle" hidden></div>
+                        </div>
+                    </details>
+                </section>
+
+                <section id="calculatorPanel" class="workspace-panel" aria-labelledby="calculateHeading" hidden>
+                    <div class="workspace-heading">
+                        <div class="workspace-heading-copy">
+                            <div class="workspace-category" data-group-label="calculate"><svg class="icon" aria-hidden="true"><use href="#icon-calc"/></svg><span></span></div>
+                            <h2 id="calculateHeading" tabindex="-1">Yüzde değişimi</h2>
+                        </div>
+                        <button class="tool-icon-button favorite-button" type="button" data-favorite="calculate" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></button>
+                    </div>
+                    <div class="tool-layout" id="modernCalculator">
+                        <div class="tool-fields input-card" id="calculatorFields"></div>
+                        <div class="tool-output">
+                            <p class="tool-output-label"><svg class="icon" aria-hidden="true"><use href="#icon-result"/></svg><span data-i18n="resultLabel">Sonuç</span></p>
+                            <div class="tool-live" aria-live="polite" aria-atomic="true">
+                                <p class="tool-value" id="calculatorResult">—</p>
+                                <p class="tool-detail" id="calculatorDetail" hidden></p>
+                            </div>
+                            <div class="output-actions">
+                                <button class="tool-action" type="button" data-copy="calculatorResult" disabled><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span data-i18n="copyResult">Sonucu kopyala</span></button>
+                                <span class="tool-copy-status" data-copy-status="calculatorResult" role="status"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="calculatorTransfers" class="tool-inline-actions tool-transfers" hidden></div>
+                    <div id="scenarioResults" class="tool-table-panel" hidden>
+                        <div class="tool-table-heading">
+                            <h3 id="scenarioTitle" data-i18n="calculationDetails">Ayrıntılı sonuçlar</h3>
+                            <button id="exportScenario" type="button" class="tool-action"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="exportCsv">CSV’yi indir</span></button>
+                        </div>
+                        <div id="scenarioTable" class="tool-table-wrap" role="region" tabindex="0" aria-labelledby="scenarioTitle"></div>
+                    </div>
+
+                </section>
+            </main>
         </div>
 
-        <button id="calcBtn" class="main-btn" data-i18n="calculateButton">HESAPLA</button>
-
-        <div class="result-box" id="resultBox">
-            <div class="dialup-loader" id="dialupLoader" aria-hidden="true">
-                <div class="server-node">
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="signal-line">
-                    <span class="signal-dot dot-one"></span>
-                    <span class="signal-dot dot-two"></span>
-                    <span class="signal-dot dot-three"></span>
-                </div>
-                <div class="server-node">
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-            <div class="loading-label" id="loadingLabel">Sunucuya bağlanıyor...</div>
-            <div class="result-label" data-i18n="resultLabel">Tahmini Süre</div>
-            <div class="result-value" id="resultText">--</div>
-        </div>
+        <footer class="app-footer">
+            <p class="footer-credit">
+                <span data-i18n="developerPrefix">Geliştirici</span>
+                <strong><a href="https://berksemerci.com/">Berk Semerci</a></strong>
+                <span data-i18n="developerSuffix">tarafından</span>
+                <svg class="footer-heart" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M12 21 3.9 13a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2L12 21Z"/>
+                </svg>
+                <span class="footer-copyright">© 2026</span>
+            </p>
+            <a class="footer-support" href="https://buymeacoffee.com/berksemerci">Buy Me a Coffee <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+        </footer>
     </div>
 
+    <script src="tool-data.js"></script>
+    <script src="extra-tools.js"></script>
+    <script src="tools.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
