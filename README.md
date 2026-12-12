@@ -1,8 +1,18 @@
-<p align="center"><img src="logo.svg" width="64" height="64" alt=""></p>
+<p align="center">
+  <img src="./logo.svg" alt="Unit Converter uygulama logosu" width="80" height="80">
+</p>
+
 <h1 align="center">Unit Converter · Birim Çevirici</h1>
+
 <p align="center">Birim dönüşümleri, günlük hesaplar ve senaryo karşılaştırmaları için tarayıcı tabanlı araç seti.</p>
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-663399?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222) ![Frankfurter API](https://img.shields.io/badge/Frankfurter-API-2948C4?style=flat-square) [![GitHub Commit Geçmişi](https://img.shields.io/badge/GitHub-Commit%20ge%C3%A7mi%C5%9Fi-181717?style=flat-square&logo=github)](https://github.com/berksemerci/unit-converter/commits/main/)
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&amp;logo=html5&amp;logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-663399?style=flat-square&amp;logo=css&amp;logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=222222" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Frankfurter-API-2948C4?style=flat-square" alt="Frankfurter API">
+  <a href="https://github.com/berksemerci/unit-converter/commits/main/"><img src="https://img.shields.io/badge/GitHub-Commit%20ge%C3%A7mi%C5%9Fi-181717?style=flat-square&amp;logo=github" alt="GitHub commit geçmişi"></a>
+</p>
 
 ## Özellikler
 
